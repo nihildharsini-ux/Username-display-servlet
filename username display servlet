@@ -1,0 +1,40 @@
+#servlet code
+package com.username;
+
+import java.io.IOException;
+import java.io.PrintWriter;
+
+import jakarta.servlet.annotation.WebServlet;
+import jakarta.servlet.http.HttpServlet;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
+
+@WebServlet("/welcome")
+public class UsernameServlet extends
+HttpServlet{
+	public void service(HttpServletRequest req,HttpServletResponse res) throws IOException {
+		PrintWriter out=res.getWriter();
+		String name=req.getParameter("username");
+		out.println("<html><body>");
+		out.println("<h2>welcome,"+name+"!</h2>");
+		out.println("</body></html>");
+	}
+}
+
+#HTML code
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>UserName Display</title>
+</head>
+<body>
+<h2>UserName Display</h2>
+<form action="welcome" method="post">
+Enter Username:
+<input type="text" name="username"><br><br>
+<input type="submit" name="submit">
+</form>
+
+</body>
+</html>
